@@ -94,6 +94,13 @@ class EdgeChrome:
         process.WaitForExit(3000)
 
         try:
+            if os.path.samefile(self.user_data_folder, os.environ['USERPROFILE']):
+                logger.warning(f'Not deleting user data folder [it\'s dangerous]: {e}')
+                return
+        except:
+            pass
+
+        try:
             shutil.rmtree(self.user_data_folder)
         except Exception as e:
             logger.warning(f'Failed to delete user data folder: {e}')
