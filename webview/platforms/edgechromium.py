@@ -46,7 +46,12 @@ class EdgeChrome:
         props.UserDataFolder = cache_dir
         self.user_data_folder = props.UserDataFolder
         props.set_IsInPrivateModeEnabled(_state['private_mode'])
-        props.AdditionalBrowserArguments = '--disable-features=ElasticOverscroll'
+        props.AdditionalBrowserArguments = ''
+
+        if webview_settings['INITIAL_EDGE_ARGS'] is not None:
+            props.AdditionalBrowserArguments = webview_settings['INITIAL_EDGE_ARGS']
+        else:
+            props.AdditionalBrowserArguments += '--disable-features=ElasticOverscroll'
 
         if webview_settings['ALLOW_FILE_URLS']:
             props.AdditionalBrowserArguments += ' --allow-file-access-from-files'
